@@ -1,0 +1,1543 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAZA RICE STORE | Quality You Can Trust</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --green:#123d2b;
+  --green2:#1d6341;
+  --green3:#2d8053;
+  --gold:#e8c66b;
+  --cream:#fffaf0;
+  --white:#ffffff;
+  --dark:#18231c;
+  --muted:#6b756e;
+  --shadow:0 12px 35px rgba(0,0,0,.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.announcement{
+  background:var(--gold);
+  color:var(--green);
+  text-align:center;
+  padding:11px 15px;
+  font-weight:800;
+  font-size:14px;
+}
+
+header{
+  background:rgba(18,61,43,.97);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+
+.logo span{
+  display:block;
+  font-size:10px;
+  color:white;
+  letter-spacing:3px;
+  margin-top:4px;
+}
+
+.nav-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.gold{background:var(--gold);color:var(--green)}
+.green{background:var(--green2);color:white}
+.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.danger{background:#b83232;color:white}
+.light{background:#f1f3ef;color:var(--green)}
+
+.hero{
+  background:
+    linear-gradient(90deg,rgba(10,39,26,.94),rgba(10,39,26,.65)),
+    radial-gradient(circle at 80% 20%,#39794f,#123d2b);
+  color:white;
+  min-height:430px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-inner{
+  width:100%;
+  max-width:1200px;
+  padding:70px 22px;
+  margin:auto;
+}
+
+.hero-tag{
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.hero h1{
+  font-size:clamp(35px,6vw,65px);
+  max-width:700px;
+  line-height:1.08;
+  margin-bottom:20px;
+}
+
+.hero p{
+  max-width:580px;
+  line-height:1.8;
+  color:#e9eee9;
+  margin-bottom:25px;
+}
+
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:55px 20px;
+  scroll-margin-top:110px;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-heading h2{
+  color:var(--green);
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.section-heading p{color:var(--muted)}
+
+.offer{
+  background:linear-gradient(120deg,var(--green),var(--green3));
+  color:white;
+  border-radius:18px;
+  padding:30px;
+  text-align:center;
+  margin:0 auto 35px;
+  max-width:1200px;
+  box-shadow:var(--shadow);
+}
+
+.offer h2{color:var(--gold);margin-bottom:10px}
+.offer p{line-height:1.7}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:13px;
+  margin-bottom:30px;
+}
+
+.category{
+  background:white;
+  border:1px solid #e7e9e2;
+  padding:18px 10px;
+  border-radius:13px;
+  text-align:center;
+  font-weight:800;
+  color:var(--green);
+  box-shadow:0 4px 14px rgba(0,0,0,.04);
+  transition:.2s;
+}
+
+.category:hover,.category.active{
+  background:var(--green);
+  color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.category-icon{font-size:27px;display:block;margin-bottom:8px}
+
+.shop-tools{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.shop-tools input,.shop-tools select{
+  flex:1;
+  min-width:180px;
+  padding:13px;
+  border:1px solid #d9dfd7;
+  border-radius:9px;
+  background:white;
+  outline:none;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:20px;
+}
+
+.product-card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1px solid #edf0e9;
+  transition:.2s;
+}
+
+.product-card:hover{transform:translateY(-5px)}
+
+.product-image{
+  height:200px;
+  background:#f0f2ec;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.product-placeholder{font-size:65px}
+
+.product-info{padding:17px}
+
+.product-info h3{
+  color:var(--green);
+  margin-bottom:8px;
+  font-size:18px;
+}
+
+.product-info p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  min-height:35px;
+}
+
+.price{
+  color:var(--green2);
+  font-size:21px;
+  font-weight:900;
+  margin:12px 0;
+}
+
+.product-actions{display:flex;gap:8px}
+.product-actions button{flex:1;padding:10px 7px;font-size:12px}
+
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:45px 15px;
+  background:white;
+  border-radius:13px;
+  color:var(--muted);
+}
+
+footer{
+  background:var(--green);
+  color:white;
+  padding:40px 20px;
+  text-align:center;
+  line-height:1.9;
+}
+
+footer strong{color:var(--gold)}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:500;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+  background:white;
+  border-radius:16px;
+  width:100%;
+  max-width:600px;
+  max-height:90vh;
+  overflow:auto;
+  padding:25px;
+  position:relative;
+}
+
+.modal-box h2{color:var(--green);margin-bottom:18px}
+
+.close{
+  position:absolute;
+  right:15px;
+  top:12px;
+  border:0;
+  background:#eee;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  font-size:20px;
+}
+
+.form-group{margin-bottom:14px}
+.form-group label{
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:7px;
+  color:var(--green);
+}
+
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;
+  padding:12px;
+  border:1px solid #d9dfd7;
+  border-radius:8px;
+  outline:none;
+}
+
+.form-group textarea{min-height:85px;resize:vertical}
+
+.full{width:100%}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid #eee;
+  align-items:center;
+}
+
+.cart-item small{color:var(--muted)}
+
+.qty-controls{display:flex;align-items:center;gap:9px}
+.qty-controls button{
+  width:28px;height:28px;border:0;border-radius:6px;
+  background:var(--green);color:white;font-weight:bold;
+}
+
+.cart-total{
+  display:flex;
+  justify-content:space-between;
+  font-size:20px;
+  font-weight:900;
+  color:var(--green);
+  margin:20px 0;
+}
+
+.admin-panel{max-width:1100px}
+
+.admin-tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.admin-tabs button{padding:10px 14px}
+
+.admin-table-wrap{overflow-x:auto}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:600px;
+  background:white;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+  font-size:13px;
+}
+
+th{background:#edf3ed;color:var(--green)}
+
+.admin-product-image{
+  width:45px;height:45px;object-fit:cover;border-radius:7px;
+}
+
+.status-select{
+  padding:7px;border:1px solid #ddd;border-radius:6px;
+}
+
+.notice{
+  background:#eef7ef;
+  color:var(--green);
+  border-radius:8px;
+  padding:12px;
+  margin-bottom:15px;
+  font-size:13px;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:650px){
+  .nav{align-items:flex-start;flex-direction:column}
+  .nav-actions{width:100%}
+  .nav-actions .btn{flex:1}
+  .hero{min-height:390px}
+  .container{padding:40px 14px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product-image{height:145px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:15px}
+  .product-actions{flex-direction:column}
+  .product-actions button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  ✨ SAIMA ARABIAN VILLAS KE LIYE EK AUR NAYA DHAMAKA! ✨
+</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      RAZA RICE STORE
+      <span>QUALITY YOU CAN TRUST</span>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn outline" onclick="shopNow()">Shop</button>
+      <button class="btn gold" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+      <button class="btn outline" onclick="openAdminLogin()">Admin</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">WELCOME TO RAZA RICE STORE</div>
+    <h1>Quality You Can Trust, Taste You Will Love.</h1>
+    <p>
+      Aapki rozmarra ki grocery needs ke liye quality products.
+      Behtareen chawal aur grocery items ab aapke ghar ke qareeb.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn gold" onclick="shopNow()">Shop Now →</button>
+      <button class="btn outline" onclick="showCategories()">Explore Categories</button>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="shop">
+  <div class="offer">
+    <h2>🎉 Saima Arabian Villas Walon Ke Liye Special Offer!</h2>
+    <p>
+      Quality Bhi, Bachat Bhi — Sirf Raza Rice Store Par!
+      Apni grocery shopping ko banayein asaan aur convenient.
+    </p>
+  </div>
+
+  <div class="section-heading">
+    <h2>Shop By Category</h2>
+    <p>Apni pasand ki category select karein</p>
+  </div>
+
+  <div class="categories" id="categories"></div>
+
+  <div class="section-heading">
+    <h2>Our Products</h2>
+    <p>Apni zaroorat ki grocery yahan search karein</p>
+  </div>
+
+  <div class="shop-tools">
+    <input id="searchInput" type="search" placeholder="Search products..." oninput="renderProducts()">
+
+    <select id="sortSelect" onchange="renderProducts()">
+      <option value="newest">Newest First</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+
+  <div class="products" id="products">
+    <div class="empty">Loading products...</div>
+  </div>
+</section>
+
+<footer>
+  <h2><strong>RAZA RICE STORE</strong></h2>
+  <p>Quality You Can Trust</p>
+  <p>Saima Arabian Villas</p>
+  <p>Freshness, Quality & Convenience</p>
+  <p>© 2026 Raza Rice Store. All Rights Reserved.</p>
+</footer>
+
+<!-- PRODUCT DETAILS -->
+<div class="modal" id="productModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('productModal')">×</button>
+    <div id="productDetails"></div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="modal" id="cartModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('cartModal')">×</button>
+    <h2>🛒 Your Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">Rs. 0</span>
+    </div>
+    <button class="btn green full" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('checkoutModal')">×</button>
+    <h2>Delivery Details</h2>
+
+    <div class="notice">
+      Payment Method: <strong>Cash on Delivery</strong><br>
+      Aap payment order receive karte waqt cash mein kar sakte hain.
+    </div>
+
+    <form onsubmit="placeOrder(event)">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input id="customerName" required placeholder="Enter your full name">
+      </div>
+
+      <div class="form-group">
+        <label>Phone / WhatsApp Number</label>
+        <input id="customerPhone" required type="tel" placeholder="03XXXXXXXXX">
+      </div>
+
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="customerAddress" required placeholder="House number, street, area..."></textarea>
+      </div>
+
+      <button class="btn green full" id="placeOrderBtn" type="submit">
+        Place Order — Cash on Delivery
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="modal" id="adminLoginModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('adminLoginModal')">×</button>
+    <h2>Admin Login</h2>
+
+    <form onsubmit="adminLogin(event)">
+      <div class="form-group">
+        <label>Email</label>
+        <input id="adminEmail" type="email" required placeholder="Admin email">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input id="adminPassword" type="password" required placeholder="Admin password">
+      </div>
+
+      <button class="btn green full" type="submit" id="loginBtn">Sign In</button>
+    </form>
+    <p id="loginMessage" style="margin-top:12px;color:#b83232;font-size:13px"></p>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="modal" id="adminModal">
+  <div class="modal-box admin-panel">
+    <button class="close" onclick="closeAdmin()">×</button>
+
+    <h2>⚙️ Raza Rice Store Dashboard</h2>
+
+    <div class="notice">
+      Yahan se aap products add, edit, delete aur customer orders manage kar sakte hain.
+    </div>
+
+    <div class="admin-tabs">
+      <button class="btn green" onclick="showAdminTab('productsTab')">Products</button>
+      <button class="btn green" onclick="showAdminTab('addProductTab');resetProductForm()">Add Product</button>
+      <button class="btn green" onclick="showAdminTab('ordersTab');loadOrders()">Orders</button>
+      <button class="btn danger" onclick="adminLogout()">Logout</button>
+    </div>
+
+    <!-- ADMIN PRODUCTS -->
+    <div id="productsTab">
+      <h3 style="color:var(--green);margin-bottom:15px">Manage Products</h3>
+      <div class="admin-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Category</th>
+              <th>Featured</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminProducts"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT PRODUCT -->
+    <div id="addProductTab" class="hidden">
+      <h3 style="color:var(--green);margin-bottom:15px" id="productFormHeading">Add New Product</h3>
+
+      <form onsubmit="saveProduct(event)">
+        <input type="hidden" id="editProductId">
+
+        <div class="form-group">
+          <label>Product Name</label>
+          <input id="pName" required placeholder="Product name">
+        </div>
+
+        <div class="form-group">
+          <label>Price (PKR)</label>
+          <input id="pPrice" required type="number" min="1" step="0.01" placeholder="Price">
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select id="pCategory" required></select>
+        </div>
+
+        <div class="form-group">
+          <label>Quality / Weight</label>
+          <input id="pQuality" placeholder="e.g. Premium Quality / 5 KG">
+        </div>
+
+        <div class="form-group">
+          <label>Product Description</label>
+          <textarea id="pDetails" placeholder="Product details"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Product Image</label>
+          <input id="pImage" type="file" accept="image/*">
+          <small style="color:var(--muted)">JPG, PNG, WEBP — maximum 4 MB</small>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input id="pFeatured" type="checkbox" style="width:auto">
+            Show on Featured Products
+          </label>
+        </div>
+
+        <button class="btn green full" type="submit" id="saveProductBtn">Save Product</button>
+      </form>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="ordersTab" class="hidden">
+      <h3 style="color:var(--green);margin-bottom:15px">Customer Orders</h3>
+
+      <div class="admin-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrders"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
+const SUPABASE_URL = "https://dsxaxuckzlnncrgvmamo.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_eM1VvllDT5HMvifuHy4Psg_vehFIiGz";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* =========================================
+   STORE SETTINGS
+========================================= */
+
+const WHATSAPP_NUMBER = "923162525420";
+const STORAGE_BUCKET = "product-images";
+
+const CATEGORY_LIST = [
+  {name:"Rice",icon:"🍚"},
+  {name:"Atta & Flour",icon:"🌾"},
+  {name:"Tea",icon:"☕"},
+  {name:"Masalay",icon:"🌶️"},
+  {name:"Oil & Ghee",icon:"🫒"},
+  {name:"Daal & Pulses",icon:"🫘"},
+  {name:"Sugar & Salt",icon:"🧂"},
+  {name:"Ketchup & Sauces",icon:"🍅"},
+  {name:"Snacks & Biscuits",icon:"🍪"},
+  {name:"Household",icon:"🧹"}
+];
+
+let products = [];
+let cart = [];
+let activeCategory = "All";
+let currentUser = null;
+
+/* =========================================
+   GENERAL FUNCTIONS
+========================================= */
+
+function money(value){
+  return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
+}
+
+function openModal(id){
+  document.getElementById(id).classList.add("show");
+}
+
+function shopNow(){
+  const shop = document.getElementById("shop");
+
+  if(shop){
+    const top = shop.getBoundingClientRect().top + window.scrollY - 95;
+
+    window.scrollTo({
+      top:top,
+      behavior:"smooth"
+    });
+  }
+}
+
+function showCategories(){
+  shopNow();
+
+  setTimeout(()=>{
+    document.getElementById("categories").scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  },350);
+}
+
+/* =========================================
+   CATEGORY DISPLAY
+========================================= */
+
+function renderCategories(){
+  const box = document.getElementById("categories");
+
+  let html = `
+    <button class="category ${activeCategory==="All"?"active":""}"
+      onclick="selectCategory('All')">
+      <span class="category-icon">🛍️</span>
+      All Products
+    </button>
+  `;
+
+  CATEGORY_LIST.forEach(category=>{
+    html += `
+      <button class="category ${activeCategory===category.name?"active":""}"
+        onclick="selectCategory('${category.name}')">
+        <span class="category-icon">${category.icon}</span>
+        ${escapeHTML(category.name)}
+      </button>
+    `;
+  });
+
+  box.innerHTML = html;
+
+  const select = document.getElementById("pCategory");
+
+  if(select && !select.options.length){
+    select.innerHTML = CATEGORY_LIST.map(category=>
+      `<option value="${escapeHTML(category.name)}">${escapeHTML(category.name)}</option>`
+    ).join("");
+  }
+}
+
+function selectCategory(category){
+  activeCategory = category;
+  renderCategories();
+  renderProducts();
+
+  document.getElementById("products").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+/* =========================================
+   LOAD PRODUCTS FROM SUPABASE
+========================================= */
+
+async function loadProducts(){
+  const box = document.getElementById("products");
+
+  box.innerHTML = `<div class="empty">Loading products...</div>`;
+
+  const {data,error} = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error(error);
+    box.innerHTML = `
+      <div class="empty">
+        Products load nahi ho sake.<br>
+        Supabase connection aur products table check karein.
+      </div>
+    `;
+    return;
+  }
+
+  products = data || [];
+
+  renderProducts();
+  renderAdminProducts();
+}
+
+/* =========================================
+   PRODUCT DISPLAY
+========================================= */
+
+function renderProducts(){
+  const box = document.getElementById("products");
+
+  const search = document.getElementById("searchInput").value
+    .trim().toLowerCase();
+
+  const sort = document.getElementById("sortSelect").value;
+
+  let list = [...products];
+
+  if(activeCategory !== "All"){
+    list = list.filter(p=>p.category === activeCategory);
+  }
+
+  if(search){
+    list = list.filter(p=>
+      String(p.name || "").toLowerCase().includes(search) ||
+      String(p.category || "").toLowerCase().includes(search) ||
+      String(p.quality || "").toLowerCase().includes(search)
+    );
+  }
+
+  if(sort==="low") list.sort((a,b)=>Number(a.price)-Number(b.price));
+  if(sort==="high") list.sort((a,b)=>Number(b.price)-Number(a.price));
+  if(sort==="name") list.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+
+  if(!list.length){
+    box.innerHTML = `<div class="empty">No products found. Please check again later.</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(product=>{
+    const image = product.image_url
+      ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}">`
+      : `<div class="product-placeholder">${getCategoryIcon(product.category)}</div>`;
+
+    return `
+      <div class="product-card">
+        <div class="product-image" onclick="showProduct('${product.id}')">
+          ${image}
+        </div>
+
+        <div class="product-info">
+          <h3>${escapeHTML(product.name)}</h3>
+          <p>${escapeHTML(product.quality || product.category || "")}</p>
+          <div class="price">${money(product.price)}</div>
+
+          <div class="product-actions">
+            <button class="btn light" onclick="showProduct('${product.id}')">
+              Details
+            </button>
+            <button class="btn green" onclick="addToCart('${product.id}')">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function getCategoryIcon(category){
+  const item = CATEGORY_LIST.find(c=>c.name===category);
+  return item ? item.icon : "🛒";
+}
+
+/* =========================================
+   PRODUCT DETAILS
+========================================= */
+
+function showProduct(id){
+  const product = products.find(p=>String(p.id)===String(id));
+  if(!product) return;
+
+  const image = product.image_url
+    ? `<img src="${escapeHTML(product.image_url)}" style="width:100%;max-height:280px;object-fit:contain;border-radius:10px;margin-bottom:15px">`
+    : `<div style="font-size:80px;text-align:center;padding:30px">${getCategoryIcon(product.category)}</div>`;
+
+  document.getElementById("productDetails").innerHTML = `
+    ${image}
+    <h2>${escapeHTML(product.name)}</h2>
+    <p style="color:var(--muted);margin:10px 0">
+      ${escapeHTML(product.category || "")}
+    </p>
+    <h2 style="color:var(--green2)">${money(product.price)}</h2>
+    <p style="margin:12px 0;line-height:1.7">
+      ${escapeHTML(product.quality || "")}
+    </p>
+    <p style="line-height:1.7;margin-bottom:20px">
+      ${escapeHTML(product.details || "Quality product from Raza Rice Store.")}
+    </p>
+    <button class="btn green full" onclick="addToCart('${product.id}');closeModal('productModal')">
+      Add to Cart
+    </button>
+    <button class="btn gold full" style="margin-top:10px"
+      onclick="orderNow('${product.id}');closeModal('productModal')">
+      Order Now
+    </button>
+  `;
+
+  openModal("productModal");
+}
+
+/* =========================================
+   CART
+========================================= */
+
+function addToCart(id){
+  const product = products.find(p=>String(p.id)===String(id));
+  if(!product) return;
+
+  const existing = cart.find(item=>String(item.id)===String(id));
+
+  if(existing){
+    existing.quantity++;
+  }else{
+    cart.push({
+      id:product.id,
+      name:product.name,
+      price:Number(product.price),
+      quantity:1
+    });
+  }
+
+  updateCartCount();
+  alert(product.name + " added to cart!");
+}
+
+function orderNow(id){
+  const product = products.find(p=>String(p.id)===String(id));
+  if(!product) return;
+
+  cart = [{
+    id:product.id,
+    name:product.name,
+    price:Number(product.price),
+    quantity:1
+  }];
+
+  updateCartCount();
+  openCheckout();
+}
+
+function updateCartCount(){
+  const count = cart.reduce((sum,item)=>sum+item.quantity,0);
+  document.getElementById("cartCount").textContent = count;
+}
+
+function cartTotal(){
+  return cart.reduce((sum,item)=>sum+(item.price*item.quantity),0);
+}
+
+function openCart(){
+  renderCart();
+  openModal("cartModal");
+}
+
+function renderCart(){
+  const box = document.getElementById("cartItems");
+
+  if(!cart.length){
+    box.innerHTML = `<div class="empty">Your cart is empty.</div>`;
+    document.getElementById("cartTotal").textContent = money(0);
+    return;
+  }
+
+  box.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <div>
+        <strong>${escapeHTML(item.name)}</strong><br>
+        <small>${money(item.price)} each</small>
+      </div>
+
+      <div class="qty-controls">
+        <button onclick="changeQty('${item.id}',-1)">−</button>
+        <strong>${item.quantity}</strong>
+        <button onclick="changeQty('${item.id}',1)">+</button>
+      </div>
+
+      <strong>${money(item.price*item.quantity)}</strong>
+    </div>
+  `).join("");
+
+  document.getElementById("cartTotal").textContent = money(cartTotal());
+}
+
+function changeQty(id,change){
+  const item = cart.find(p=>String(p.id)===String(id));
+  if(!item) return;
+
+  item.quantity += change;
+
+  if(item.quantity<=0){
+    cart = cart.filter(p=>String(p.id)!==String(id));
+  }
+
+  updateCartCount();
+  renderCart();
+}
+
+function openCheckout(){
+  if(!cart.length){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  closeModal("cartModal");
+  openModal("checkoutModal");
+}
+
+/* =========================================
+   PLACE ORDER
+========================================= */
+
+async function placeOrder(event){
+  event.preventDefault();
+
+  if(!cart.length){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const button = document.getElementById("placeOrderBtn");
+  button.disabled = true;
+  button.textContent = "Placing Order...";
+
+  const customerName = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+
+  const items = cart.map(item=>({
+    id:item.id,
+    name:item.name,
+    price:item.price,
+    quantity:item.quantity,
+    subtotal:item.price*item.quantity
+  }));
+
+  const total = cartTotal();
+
+  const orderData = {
+    customer_name:customerName,
+    phone:phone,
+    address:address,
+    payment_method:"Cash on Delivery",
+    items:items,
+    total:total,
+    status:"Pending"
+  };
+
+  try{
+    const {data,error} = await supabaseClient
+      .from("orders")
+      .insert(orderData)
+      .select()
+      .single();
+
+    if(error) throw error;
+
+    let message = `*NEW ORDER - RAZA RICE STORE*%0A%0A`;
+    message += `*Order ID:* ${data.id}%0A`;
+    message += `*Customer:* ${customerName}%0A`;
+    message += `*Phone:* ${phone}%0A`;
+    message += `*Address:* ${address}%0A%0A`;
+    message += `*ORDER ITEMS*%0A`;
+
+    items.forEach(item=>{
+      message += `${encodeURIComponent(item.name)} x ${item.quantity} = ${encodeURIComponent(money(item.subtotal))}%0A`;
+    });
+
+    message += `%0A*Total:* ${encodeURIComponent(money(total))}%0A`;
+    message += `*Payment:* Cash on Delivery`;
+
+    cart = [];
+    updateCartCount();
+
+    closeModal("checkoutModal");
+    document.querySelector("#checkoutModal form").reset();
+
+    alert("Your order has been saved! WhatsApp will open with your order details. Please press Send to share it.");
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+      "_blank"
+    );
+
+  }catch(error){
+    console.error(error);
+    alert("Order place nahi hua: " + (error.message || "Please try again."));
+  }finally{
+    button.disabled = false;
+    button.textContent = "Place Order — Cash on Delivery";
+  }
+}
+
+/* =========================================
+   ADMIN LOGIN
+========================================= */
+
+function openAdminLogin(){
+  openModal("adminLoginModal");
+}
+
+async function adminLogin(event){
+  event.preventDefault();
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+  const button = document.getElementById("loginBtn");
+
+  button.disabled = true;
+  button.textContent = "Signing In...";
+  message.textContent = "";
+
+  const {data,error} = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  button.disabled = false;
+  button.textContent = "Sign In";
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  if(data.user?.app_metadata?.role !== "admin"){
+    await supabaseClient.auth.signOut();
+    message.textContent = "This account does not have admin permission.";
+    return;
+  }
+
+  currentUser = data.user;
+
+  closeModal("adminLoginModal");
+  openAdminDashboard();
+}
+
+async function checkSession(){
+  const {data} = await supabaseClient.auth.getSession();
+
+  if(data.session?.user?.app_metadata?.role === "admin"){
+    currentUser = data.session.user;
+  }
+}
+
+async function adminLogout(){
+  await supabaseClient.auth.signOut();
+  currentUser = null;
+  closeAdmin();
+  alert("You have been logged out.");
+}
+
+function closeAdmin(){
+  closeModal("adminModal");
+}
+
+function openAdminDashboard(){
+  if(!currentUser){
+    alert("Please login as admin first.");
+    return;
+  }
+
+  openModal("adminModal");
+  showAdminTab("productsTab");
+  renderAdminProducts();
+}
+
+/* =========================================
+   ADMIN TABS
+========================================= */
+
+function showAdminTab(tab){
+  ["productsTab","addProductTab","ordersTab"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(tab).classList.remove("hidden");
+}
+
+/* =========================================
+   ADMIN PRODUCT MANAGEMENT
+========================================= */
+
+function renderAdminProducts(){
+  const box = document.getElementById("adminProducts");
+  if(!box) return;
+
+  if(!products.length){
+    box.innerHTML = `<tr><td colspan="6">No products added yet.</td></tr>`;
+    return;
+  }
+
+  box.innerHTML = products.map(product=>`
+    <tr>
+      <td>
+        ${product.image_url
+          ? `<img class="admin-product-image" src="${escapeHTML(product.image_url)}">`
+          : "🛒"}
+      </td>
+      <td>${escapeHTML(product.name)}</td>
+      <td>${money(product.price)}</td>
+      <td>${escapeHTML(product.category || "")}</td>
+      <td>${product.featured ? "Yes" : "No"}</td>
+      <td>
+        <button class="btn light" onclick="editProduct('${product.id}')">Edit</button>
+        <button class="btn danger" onclick="deleteProduct('${product.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function resetProductForm(){
+  document.getElementById("editProductId").value = "";
+  document.getElementById("productFormHeading").textContent = "Add New Product";
+  document.getElementById("saveProductBtn").textContent = "Save Product";
+  document.querySelector("#addProductTab form").reset();
+}
+
+function editProduct(id){
+  const product = products.find(p=>String(p.id)===String(id));
+  if(!product) return;
+
+  document.getElementById("editProductId").value = product.id;
+  document.getElementById("pName").value = product.name || "";
+  document.getElementById("pPrice").value = product.price || "";
+  document.getElementById("pCategory").value = product.category || "Rice";
+  document.getElementById("pQuality").value = product.quality || "";
+  document.getElementById("pDetails").value = product.details || "";
+  document.getElementById("pFeatured").checked = !!product.featured;
+
+  document.getElementById("productFormHeading").textContent = "Edit Product";
+  document.getElementById("saveProductBtn").textContent = "Update Product";
+
+  showAdminTab("addProductTab");
+}
+
+/* =========================================
+   SAVE PRODUCT + IMAGE UPLOAD
+========================================= */
+
+async function saveProduct(event){
+  event.preventDefault();
+
+  if(!currentUser || currentUser.app_metadata?.role !== "admin"){
+    alert("Admin permission required.");
+    return;
+  }
+
+  const button = document.getElementById("saveProductBtn");
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try{
+    const id = document.getElementById("editProductId").value;
+
+    const payload = {
+      name:document.getElementById("pName").value.trim(),
+      price:Number(document.getElementById("pPrice").value),
+      category:document.getElementById("pCategory").value,
+      quality:document.getElementById("pQuality").value.trim(),
+      details:document.getElementById("pDetails").value.trim(),
+      featured:document.getElementById("pFeatured").checked
+    };
+
+    const file = document.getElementById("pImage").files[0];
+
+    if(file){
+      if(file.size > 4*1024*1024){
+        throw new Error("Image size must be 4 MB or less.");
+      }
+
+      if(!file.type.startsWith("image/")){
+        throw new Error("Please select a valid image file.");
+      }
+
+      const extension = file.name.split(".").pop().toLowerCase();
+      const fileName = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+
+      const {error:uploadError} = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .upload(fileName,file,{
+          cacheControl:"3600",
+          upsert:false
+        });
+
+      if(uploadError) throw uploadError;
+
+      const {data:urlData} = supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(fileName);
+
+      payload.image_url = urlData.publicUrl;
+    }
+
+    let result;
+
+    if(id){
+      result = await supabaseClient
+        .from("products")
+        .update(payload)
+        .eq("id",id);
+    }else{
+      result = await supabaseClient
+        .from("products")
+        .insert(payload);
+    }
+
+    if(result.error) throw result.error;
+
+    alert(id ? "Product updated successfully!" : "Product added successfully!");
+
+    resetProductForm();
+    await loadProducts();
+    showAdminTab("productsTab");
+
+  }catch(error){
+    console.error(error);
+    alert("Product save nahi hua: " + (error.message || "Unknown error"));
+  }finally{
+    button.disabled = false;
+    button.textContent = "Save Product";
+  }
+}
+
+/* =========================================
+   DELETE PRODUCT
+========================================= */
+
+async function deleteProduct(id){
+  if(!currentUser || currentUser.app_metadata?.role !== "admin"){
+    alert("Admin permission required.");
+    return;
+  }
+
+  if(!confirm("Are you sure you want to delete this product?")) return;
+
+  const {error} = await supabaseClient
+    .from("products")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    alert("Delete failed: " + error.message);
+    return;
+  }
+
+  products = products.filter(p=>String(p.id)!==String(id));
+
+  renderProducts();
+  renderAdminProducts();
+
+  alert("Product deleted successfully.");
+}
+
+/* =========================================
+   ADMIN ORDER MANAGEMENT
+========================================= */
+
+async function loadOrders(){
+  const box = document.getElementById("adminOrders");
+  box.innerHTML = `<tr><td colspan="7">Loading orders...</td></tr>`;
+
+  if(!currentUser || currentUser.app_metadata?.role !== "admin"){
+    box.innerHTML = `<tr><td colspan="7">Admin login required.</td></tr>`;
+    return;
+  }
+
+  const {data,error} = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML = `<tr><td colspan="7">${escapeHTML(error.message)}</td></tr>`;
+    return;
+  }
+
+  if(!data || !data.length){
+    box.innerHTML = `<tr><td colspan="7">No orders yet.</td></tr>`;
+    return;
+  }
+
+  box.innerHTML = data.map(order=>{
+    const items = Array.isArray(order.items)
+      ? order.items.map(item=>
+          `${escapeHTML(item.name)} x ${Number(item.quantity || 1)}`
+        ).join("<br>")
+      : "Order items";
+
+    return `
+      <tr>
+        <td>
+          <small>${escapeHTML(String(order.id).slice(0,8))}</small><br>
+          <small>${order.created_at ? new Date(order.created_at).toLocaleString() : ""}</small>
+        </td>
+
+        <td>${escapeHTML(order.customer_name)}</td>
+        <td>${escapeHTML(order.phone)}</td>
+        <td>${escapeHTML(order.address)}</td>
+        <td>${items}</td>
+        <td><strong>${money(order.total)}</strong></td>
+
+        <td>
+          <select class="status-select"
+            onchange="updateOrderStatus('${order.id}',this.value)">
+            ${["Pending","Confirmed","Processing","Delivered","Cancelled"].map(status=>
+              `<option value="${status}" ${order.status===status?"selected":""}>${status}</option>`
+            ).join("")}
+          </select>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function updateOrderStatus(id,status){
+  if(!currentUser || currentUser.app_metadata?.role !== "admin"){
+    alert("Admin permission required.");
+    return;
+  }
+
+  const {error} = await supabaseClient
+    .from("orders")
+    .update({status})
+    .eq("id",id);
+
+  if(error){
+    alert("Status update failed: " + error.message);
+    loadOrders();
+    return;
+  }
+
+  alert("Order status updated.");
+}
+
+/* =========================================
+   START WEBSITE
+========================================= */
+
+renderCategories();
+checkSession();
+loadProducts();
+
+</script>
+
+</body>
+</html>
+```
